@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact Us — Chai Toast Co. | Raipur</title>
+  <meta name="description" content="Get in touch with Chai Toast Co. — visit, call, email, or send us an enquiry. We'd love to hear from you." />
+  <meta name="theme-color" content="#5C2E0E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'chai-brown': '#5C2E0E', 'terracotta': '#A0522D', 'toast-gold': '#D69E2E',
+          'cream': '#FBF6EC', 'milk': '#FFF8EB', 'leaf-green': '#3F6B3A', 'ink': '#2B1810',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans:  ['Poppins', 'system-ui', 'sans-serif'],
+          deva:  ['"Tiro Devanagari Hindi"', '"Hind"', 'serif'],
+        }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/logo/logo.png" />
+</head>
+<body class="bg-cream text-ink">
+
+  <!-- ============= NAV ============= -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-chai-brown/10">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-12 w-auto" />
+        <div class="leading-tight hidden sm:block">
+          <div class="font-serif text-chai-brown text-lg">Chai Toast Co.</div>
+          <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-chai-brown font-medium">
+        <a href="index.html"   class="hover:text-terracotta transition">Home</a>
+        <a href="about.html"   class="hover:text-terracotta transition">About</a>
+        <a href="menu.html"    class="hover:text-terracotta transition">Menu</a>
+        <a href="gallery.html" class="hover:text-terracotta transition">Gallery</a>
+        <a href="contact.html" class="nav-link-active">Contact</a>
+        <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
+      </nav>
+      <button id="nav-burger" aria-label="Open menu" aria-expanded="false" class="md:hidden text-chai-brown p-2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+  <aside id="nav-panel" class="nav-panel">
+    <div class="p-6 flex flex-col gap-5 font-medium">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html" class="text-toast-gold">Contact</a>
+      <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- ============= HEADER ============= -->
+    <section class="relative overflow-hidden py-12 md:py-16">
+      <div class="absolute inset-0 bg-paisley opacity-25 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-chai-leaves opacity-12 pointer-events-none"></div>
+      <div class="rangoli-corner top-right hidden md:block" aria-hidden="true"></div>
+      <div class="max-w-3xl mx-auto px-5 text-center relative reveal">
+        <p class="font-deva text-toast-gold text-lg mb-2">हमसे संपर्क करें</p>
+        <h1 class="font-serif text-chai-brown leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.4rem);">
+          Say hello, ask anything.
+        </h1>
+        <p class="mt-4 text-ink/75">
+          Want to plan an event, place a bulk order, or simply share a thought?
+          We're all ears — and a kettle's always on.
+        </p>
+        <span class="deva-flourish mt-4" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- ============= FORM + INFO ============= -->
+    <section class="py-8 md:py-14 relative">
+      <div class="absolute inset-0 bg-chai-ring opacity-15 pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-5 gap-8 lg:gap-12 relative">
+
+        <!-- FORM (left, takes 3/5) -->
+        <div class="lg:col-span-3 reveal-left">
+          <div class="card !p-6 md:!p-8">
+            <h2 class="font-serif text-2xl text-chai-brown">Send us an enquiry</h2>
+            <p class="text-sm text-ink/65 mt-1">We typically reply within a day.</p>
+
+            <!-- TODO: replace YOUR_FORMSPREE_ID below with your Formspree (or Web3Forms) endpoint.
+                 Formspree: https://formspree.io  →  create a form, copy the endpoint URL.
+                 The current placeholder triggers a "demo mode" success message in main.js. -->
+            <form id="contact-form" class="mt-6 space-y-4" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="field-label" for="name">Name</label>
+                  <input class="field" id="name" name="name" type="text" required autocomplete="name" placeholder="Your name"/>
+                </div>
+                <div>
+                  <label class="field-label" for="phone">Phone</label>
+                  <input class="field" id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 ..."/>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="email">Email</label>
+                <input class="field" id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"/>
+              </div>
+              <div>
+                <label class="field-label" for="subject">Subject</label>
+                <select class="field" id="subject" name="subject" required>
+                  <option value="">Choose a topic…</option>
+                  <option>General Enquiry</option>
+                  <option>Event / Private Booking</option>
+                  <option>Bulk Order</option>
+                  <option>Feedback</option>
+                  <option>Press / Collaboration</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="message">Message</label>
+                <textarea class="field" id="message" name="message" rows="5" required placeholder="Tell us a little about what you need…"></textarea>
+              </div>
+              <!-- Honeypot for spam (hidden) -->
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
+              <button type="submit" class="btn-primary">Send Enquiry</button>
+              <div class="form-msg" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- INFO (right, 2/5) -->
+        <aside class="lg:col-span-2 space-y-5 reveal-right">
+          <div class="card !p-6">
+            <h3 class="font-serif text-xl text-chai-brown">Visit us</h3>
+            <ul class="mt-4 space-y-3 text-ink/85">
+              <li class="flex items-start gap-3">
+                <img src="assets/icons/location.svg" class="w-5 h-5 mt-0.5 text-chai-brown" alt=""/>
+                <span><!-- TODO: full address line -->Devendra Nagar,<br/>Raipur, Chhattisgarh 492001</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <img src="assets/icons/phone.svg" class="w-5 h-5" alt=""/>
+                <a href="tel:+910000000000" class="hover:text-terracotta transition"><!-- TODO: phone number -->+91 00000 00000</a>
+              </li>
+              <li class="flex items-center gap-3">
+                <img src="assets/icons/mail.svg" class="w-5 h-5" alt=""/>
+                <a href="mailto:hello@chaitoastco.in" class="hover:text-terracotta transition"><!-- TODO: email -->hello@chaitoastco.in</a>
+              </li>
+              <li class="flex items-start gap-3">
+                <img src="assets/icons/clock.svg" class="w-5 h-5 mt-0.5" alt=""/>
+                <span>Open daily<br/><span class="text-ink/60 text-sm">9:00 AM — 11:00 PM</span></span>
+              </li>
+            </ul>
+            <div class="flex gap-3 mt-5">
+              <a href="https://www.instagram.com/chaitoastco/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-chai-brown/10 hover:bg-toast-gold/30 text-chai-brown flex items-center justify-center transition">
+                <img src="assets/icons/instagram.svg" class="w-5 h-5" alt=""/>
+              </a>
+              <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" aria-label="Zomato" class="w-10 h-10 rounded-full bg-chai-brown/10 hover:bg-toast-gold/30 text-chai-brown flex items-center justify-center transition">
+                <img src="assets/icons/zomato.svg" class="w-5 h-5" alt=""/>
+              </a>
+              <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" aria-label="Swiggy" class="w-10 h-10 rounded-full bg-chai-brown/10 hover:bg-toast-gold/30 text-chai-brown flex items-center justify-center transition">
+                <img src="assets/icons/swiggy.svg" class="w-5 h-5" alt=""/>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= MAP ============= -->
+    <section class="pb-16 md:pb-20">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 reveal">
+        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-cream bg-toast-gold/10">
+          <!-- TODO: replace src below with your store's Google Maps embed.
+               Steps: open Google Maps → search your store → Share → Embed a map → copy the src URL → paste below. -->
+          <iframe
+            title="Chai Toast Co. — Google Maps"
+            src="https://www.google.com/maps?q=Devendra+Nagar+Raipur+Chhattisgarh&output=embed"
+            width="100%"
+            height="420"
+            style="border:0; display:block;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="text-center text-sm text-ink/60 mt-3">Tap the map for full directions on Google Maps.</p>
+      </div>
+    </section>
+
+    <!-- ============= ORDER ONLINE BANNER ============= -->
+    <section class="py-14 md:py-16 bg-chai-brown text-cream relative overflow-hidden">
+      <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+      <div class="rangoli-corner top-left hidden lg:block" style="opacity:.08" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-right hidden lg:block" style="opacity:.08" aria-hidden="true"></div>
+      <div class="max-w-5xl mx-auto px-5 lg:px-8 relative reveal grid md:grid-cols-3 gap-8 items-center">
+        <div class="md:col-span-2">
+          <p class="font-deva text-toast-gold mb-1">घर पर ही मंगवाइए</p>
+          <h2 class="font-serif text-3xl md:text-4xl">Can't drop in? Order in.</h2>
+          <p class="mt-3 text-cream/80 max-w-xl">Get your favourite chai and toast delivered to your door, in minutes.</p>
+        </div>
+        <div class="flex md:flex-col gap-3 md:items-end">
+          <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary !bg-toast-gold !text-chai-brown w-full md:w-auto justify-center">Order on Zomato</a>
+          <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="btn-secondary !text-cream !border-cream w-full md:w-auto justify-center">Order on Swiggy</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="bg-chai-brown text-cream/90 pt-14 pb-8 relative overflow-hidden border-t border-cream/10">
+    <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-4 gap-10 relative">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-14 w-auto bg-cream rounded-full p-1" />
+          <div>
+            <div class="font-serif text-lg">Chai Toast Co.</div>
+            <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-cream/70">A women-run cafe in Raipur, brewing comfort one cup at a time.</p>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Explore</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html"   class="hover:text-toast-gold transition">Home</a></li>
+          <li><a href="about.html"   class="hover:text-toast-gold transition">About Us</a></li>
+          <li><a href="menu.html"    class="hover:text-toast-gold transition">Menu</a></li>
+          <li><a href="gallery.html" class="hover:text-toast-gold transition">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-toast-gold transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Order Online</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Zomato</a></li>
+          <li><a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Swiggy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Find us</h4>
+        <p class="text-sm text-cream/80">Devendra Nagar, Raipur, Chhattisgarh</p>
+        <p class="text-sm text-cream/80 mt-1">Open daily · 9 AM — 11 PM</p>
+        <div class="flex gap-3 mt-4">
+          <a href="https://www.instagram.com/chaitoastco/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/instagram.svg" class="w-5 h-5" alt=""/>
+          </a>
+          <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" aria-label="Zomato" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/zomato.svg" class="w-5 h-5" alt=""/>
+          </a>
+          <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" aria-label="Swiggy" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/swiggy.svg" class="w-5 h-5" alt=""/>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 pt-6 border-t border-cream/15 flex flex-col md:flex-row justify-between gap-2 text-xs text-cream/60 relative">
+      <span>© <span data-year></span> Chai Toast Co. All rights reserved.</span>
+      <span class="font-deva text-toast-gold">चाय • कहानी • अपनापन</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

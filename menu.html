@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Menu — Chai Toast Co. | Chai, Toast, Maggi & More</title>
+  <meta name="description" content="Flip through our menu — chai, coffee, toasts, maggi, snacks, meals and desserts. Order online via Swiggy or Zomato." />
+  <meta name="theme-color" content="#5C2E0E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'chai-brown': '#5C2E0E', 'terracotta': '#A0522D', 'toast-gold': '#D69E2E',
+          'cream': '#FBF6EC', 'milk': '#FFF8EB', 'leaf-green': '#3F6B3A', 'ink': '#2B1810',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans:  ['Poppins', 'system-ui', 'sans-serif'],
+          deva:  ['"Tiro Devanagari Hindi"', '"Hind"', 'serif'],
+        }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/logo/logo.png" />
+</head>
+<body class="bg-cream text-ink">
+
+  <!-- ============= NAV ============= -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-chai-brown/10">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-12 w-auto" />
+        <div class="leading-tight hidden sm:block">
+          <div class="font-serif text-chai-brown text-lg">Chai Toast Co.</div>
+          <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-chai-brown font-medium">
+        <a href="index.html"   class="hover:text-terracotta transition">Home</a>
+        <a href="about.html"   class="hover:text-terracotta transition">About</a>
+        <a href="menu.html"    class="nav-link-active">Menu</a>
+        <a href="gallery.html" class="hover:text-terracotta transition">Gallery</a>
+        <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
+        <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
+      </nav>
+      <button id="nav-burger" aria-label="Open menu" aria-expanded="false" class="md:hidden text-chai-brown p-2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+  <aside id="nav-panel" class="nav-panel">
+    <div class="p-6 flex flex-col gap-5 font-medium">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html"    class="text-toast-gold">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- ============= HEADER ============= -->
+    <section class="relative overflow-hidden py-12 md:py-16">
+      <div class="absolute inset-0 bg-paisley opacity-25 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-spice-motif opacity-15 pointer-events-none"></div>
+      <div class="rangoli-corner top-right hidden md:block" aria-hidden="true"></div>
+      <div class="max-w-4xl mx-auto px-5 text-center relative reveal">
+        <p class="font-deva text-toast-gold text-lg md:text-xl mb-2">हमारा मेन्यू</p>
+        <h1 class="font-serif text-chai-brown leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.4rem);">
+          Flip through our menu
+        </h1>
+        <p class="mt-4 text-ink/75 max-w-2xl mx-auto">
+          Tap the corner of a page to turn it — just like a real menu book.
+          <span class="block text-sm text-ink/55 mt-1">(Use ← → arrow keys on desktop.)</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============= FLIP BOOK ============= -->
+    <section class="pb-8">
+      <div class="menu-book-wrap">
+        <div id="menu-book">
+          <!-- Cover -->
+          <div class="page cover">
+            <img src="assets/logo/logo.png" alt="" class="w-32 mb-4 bg-cream rounded-full p-2"/>
+            <p class="font-deva text-toast-gold text-lg">हमारा मेन्यू</p>
+            <h2 class="font-serif text-3xl md:text-4xl mt-2">Our Menu</h2>
+            <p class="text-cream/70 text-xs mt-3 tracking-widest uppercase">Chai Toast Co. · Raipur</p>
+          </div>
+
+          <!-- Chai -->
+          <div class="page">
+            <h3 class="page-title">Chai · चाय</h3>
+            <div class="menu-item"><div><span class="name">Cutting Chai</span><span class="desc">The classic — strong, milky, satisfying.</span></div><span class="price">₹25</span></div>
+            <div class="menu-item"><div><span class="name">Masala Chai</span><span class="desc">Slow-brewed with whole spices.</span></div><span class="price">₹40</span></div>
+            <div class="menu-item"><div><span class="name">Adrak Chai</span><span class="desc">Fresh ginger, kettle-brewed.</span></div><span class="price">₹45</span></div>
+            <div class="menu-item"><div><span class="name">Elaichi Chai</span><span class="desc">Cardamom-forward, fragrant.</span></div><span class="price">₹45</span></div>
+            <div class="menu-item"><div><span class="name">Tandoori Chai</span><span class="desc">Smoky finish in a kulhad.</span></div><span class="price">₹70</span></div>
+            <div class="menu-item"><div><span class="name">Kesar Chai</span><span class="desc">Saffron, milk, gentle sweetness.</span></div><span class="price">₹80</span></div>
+            <div class="menu-item"><div><span class="name">Lemon Tea</span><span class="desc">Light, brisk, clarifying.</span></div><span class="price">₹35</span></div>
+            <div class="menu-item"><div><span class="name">Green Tea</span><span class="desc">Plain or with mint.</span></div><span class="price">₹40</span></div>
+          </div>
+
+          <!-- Coffee -->
+          <div class="page">
+            <h3 class="page-title">Coffee · कॉफ़ी</h3>
+            <div class="menu-item"><div><span class="name">Filter Coffee</span><span class="desc">South-Indian style, frothy.</span></div><span class="price">₹60</span></div>
+            <div class="menu-item"><div><span class="name">Cappuccino</span><span class="desc">Smooth, balanced.</span></div><span class="price">₹100</span></div>
+            <div class="menu-item"><div><span class="name">Hot Chocolate</span><span class="desc">Rich and indulgent.</span></div><span class="price">₹120</span></div>
+            <div class="menu-item"><div><span class="name">Cold Coffee</span><span class="desc">Thick, frothy classic.</span></div><span class="price">₹130</span></div>
+            <div class="menu-item"><div><span class="name">Mocha Frappe</span><span class="desc">Coffee + chocolate, blended.</span></div><span class="price">₹150</span></div>
+            <div class="menu-item"><div><span class="name">Hazelnut Latte</span><span class="desc">Nutty, warming, smooth.</span></div><span class="price">₹160</span></div>
+          </div>
+
+          <!-- Toasts -->
+          <div class="page">
+            <h3 class="page-title">Toasts · टोस्ट</h3>
+            <div class="menu-item"><div><span class="name">Butter Toast</span><span class="desc">Golden, generous, simple.</span></div><span class="price">₹50</span></div>
+            <div class="menu-item"><div><span class="name">Bombay Toast</span><span class="desc">Signature spiced veg toast.</span></div><span class="price">₹90</span></div>
+            <div class="menu-item"><div><span class="name">Cheese Chilli Toast</span><span class="desc">Melty, spicy, addictive.</span></div><span class="price">₹110</span></div>
+            <div class="menu-item"><div><span class="name">Paneer Tikka Toast</span><span class="desc">Spiced paneer, mint chutney.</span></div><span class="price">₹130</span></div>
+            <div class="menu-item"><div><span class="name">Corn & Cheese Toast</span><span class="desc">Sweet corn, three cheeses.</span></div><span class="price">₹120</span></div>
+            <div class="menu-item"><div><span class="name">Mushroom Garlic Toast</span><span class="desc">Sautéed mushrooms, garlic butter.</span></div><span class="price">₹140</span></div>
+          </div>
+
+          <!-- Maggi & Snacks -->
+          <div class="page">
+            <h3 class="page-title">Maggi & Snacks · मैगी और नाश्ता</h3>
+            <div class="menu-item"><div><span class="name">Plain Maggi</span><span class="desc">Just like college days.</span></div><span class="price">₹70</span></div>
+            <div class="menu-item"><div><span class="name">Cheese Maggi</span><span class="desc">Loaded with cheese.</span></div><span class="price">₹110</span></div>
+            <div class="menu-item"><div><span class="name">Tandoori Maggi</span><span class="desc">Smoky, spicy, special.</span></div><span class="price">₹130</span></div>
+            <div class="menu-item"><div><span class="name">Veg Sandwich</span><span class="desc">Crisp veggies, mint chutney.</span></div><span class="price">₹90</span></div>
+            <div class="menu-item"><div><span class="name">Veg Pakora</span><span class="desc">Crisp, fresh, with chutney.</span></div><span class="price">₹80</span></div>
+            <div class="menu-item"><div><span class="name">Aloo Samosa (2)</span><span class="desc">Hand-folded, hot-fried.</span></div><span class="price">₹40</span></div>
+          </div>
+
+          <!-- Meals -->
+          <div class="page">
+            <h3 class="page-title">Meals · भोजन</h3>
+            <div class="menu-item"><div><span class="name">Pav Bhaji</span><span class="desc">Buttery, classic Mumbai-style.</span></div><span class="price">₹150</span></div>
+            <div class="menu-item"><div><span class="name">Veg Frankie</span><span class="desc">Wrapped, spiced, satisfying.</span></div><span class="price">₹120</span></div>
+            <div class="menu-item"><div><span class="name">Paneer Frankie</span><span class="desc">Tikka-spiced paneer roll.</span></div><span class="price">₹150</span></div>
+            <div class="menu-item"><div><span class="name">Cheese Burger</span><span class="desc">Crisp patty, melt, soft bun.</span></div><span class="price">₹160</span></div>
+            <div class="menu-item"><div><span class="name">Pasta Alfredo</span><span class="desc">Creamy, herby, comforting.</span></div><span class="price">₹180</span></div>
+          </div>
+
+          <!-- Desserts & Beverages -->
+          <div class="page">
+            <h3 class="page-title">Desserts · मिठाइयाँ</h3>
+            <div class="menu-item"><div><span class="name">Brownie</span><span class="desc">Warm, fudgy, chocolatey.</span></div><span class="price">₹100</span></div>
+            <div class="menu-item"><div><span class="name">Brownie + Ice Cream</span><span class="desc">Hot-cold heaven.</span></div><span class="price">₹160</span></div>
+            <div class="menu-item"><div><span class="name">Choco Lava Cake</span><span class="desc">Molten centre, gooey joy.</span></div><span class="price">₹140</span></div>
+            <div class="menu-item"><div><span class="name">Gulab Jamun (2)</span><span class="desc">Soft, syrupy, classic.</span></div><span class="price">₹70</span></div>
+          </div>
+          <div class="page">
+            <h3 class="page-title">Cool Sips · ठंडे पेय</h3>
+            <div class="menu-item"><div><span class="name">Fresh Lime Soda</span><span class="desc">Sweet, salt or mixed.</span></div><span class="price">₹70</span></div>
+            <div class="menu-item"><div><span class="name">Masala Buttermilk</span><span class="desc">Cooling, well-spiced.</span></div><span class="price">₹60</span></div>
+            <div class="menu-item"><div><span class="name">Mango Shake</span><span class="desc">Seasonal, thick & sweet.</span></div><span class="price">₹120</span></div>
+            <div class="menu-item"><div><span class="name">Oreo Shake</span><span class="desc">Cookie-and-cream blend.</span></div><span class="price">₹140</span></div>
+          </div>
+
+          <!-- Back cover -->
+          <div class="page cover">
+            <p class="font-deva text-toast-gold text-lg">शुक्रिया!</p>
+            <h2 class="font-serif text-3xl mt-2">Order Online</h2>
+            <p class="mt-3 text-cream/80 text-sm">All items available for delivery.</p>
+            <div class="mt-6 flex flex-col gap-3 w-full max-w-[220px]">
+              <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="bg-cream text-chai-brown font-semibold py-3 rounded-full text-center hover:scale-105 transition">Zomato</a>
+              <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="bg-toast-gold text-chai-brown font-semibold py-3 rounded-full text-center hover:scale-105 transition">Swiggy</a>
+            </div>
+            <p class="text-cream/50 text-xs mt-6 italic"><!-- TODO: confirm final menu & prices -->Prices and items subject to change.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-controls">
+        <button id="menu-prev" aria-label="Previous page">‹</button>
+        <span id="menu-page-indicator" class="menu-page-indicator">Page 1</span>
+        <button id="menu-next" aria-label="Next page">›</button>
+      </div>
+    </section>
+
+    <span class="deva-flourish" aria-hidden="true"></span>
+
+    <!-- ============= PEOPLE'S FAVOURITES ============= -->
+    <section class="py-16 md:py-20 relative overflow-hidden">
+      <div class="absolute inset-0 bg-chai-ring opacity-30 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-chai-leaves opacity-10 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+        <div class="text-center mb-12 reveal">
+          <p class="font-deva text-toast-gold mb-1">लोगों की पसंद</p>
+          <h2 class="font-serif text-chai-brown text-3xl md:text-4xl">People's Favourites</h2>
+          <p class="mt-3 text-ink/70 max-w-xl mx-auto">The dishes our regulars order again, and again, and again.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6 reveal-stagger">
+          <!-- TODO: replace with real food photos -->
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">☕</div>
+            <h3 class="font-serif text-lg text-chai-brown">Masala Chai</h3>
+            <p class="text-sm text-ink/65 mt-1">The one everyone starts their day with.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹40</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🍞</div>
+            <h3 class="font-serif text-lg text-chai-brown">Bombay Toast</h3>
+            <p class="text-sm text-ink/65 mt-1">Spiced, layered, signature.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹90</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🧀</div>
+            <h3 class="font-serif text-lg text-chai-brown">Cheese Maggi</h3>
+            <p class="text-sm text-ink/65 mt-1">Loaded, gooey, comforting.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹110</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🥤</div>
+            <h3 class="font-serif text-lg text-chai-brown">Cold Coffee</h3>
+            <p class="text-sm text-ink/65 mt-1">Frothy, thick, the kid favourite.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹130</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🔥</div>
+            <h3 class="font-serif text-lg text-chai-brown">Tandoori Chai</h3>
+            <p class="text-sm text-ink/65 mt-1">Smoky kulhad-fired chai.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹70</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🥪</div>
+            <h3 class="font-serif text-lg text-chai-brown">Paneer Tikka Toast</h3>
+            <p class="text-sm text-ink/65 mt-1">Spiced paneer, mint kick.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹130</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🍫</div>
+            <h3 class="font-serif text-lg text-chai-brown">Choco Lava Cake</h3>
+            <p class="text-sm text-ink/65 mt-1">Molten chocolate centre.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹140</p>
+          </article>
+          <article class="card text-center relative">
+            <span class="absolute top-3 left-3 bg-toast-gold text-chai-brown text-xs font-semibold px-2 py-0.5 rounded-full">★ Popular</span>
+            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🥖</div>
+            <h3 class="font-serif text-lg text-chai-brown">Pav Bhaji</h3>
+            <p class="text-sm text-ink/65 mt-1">Buttery, classic, hearty.</p>
+            <p class="mt-2 text-terracotta font-semibold">₹150</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky mobile order bar -->
+  <div class="sticky-order-bar">
+    <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener">Zomato</a>
+    <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener">Swiggy</a>
+  </div>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="bg-chai-brown text-cream/90 pt-14 pb-24 md:pb-8 relative overflow-hidden">
+    <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-4 gap-10 relative">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-14 w-auto bg-cream rounded-full p-1" />
+          <div>
+            <div class="font-serif text-lg">Chai Toast Co.</div>
+            <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-cream/70">A women-run cafe in Raipur, brewing comfort one cup at a time.</p>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Explore</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html"   class="hover:text-toast-gold transition">Home</a></li>
+          <li><a href="about.html"   class="hover:text-toast-gold transition">About Us</a></li>
+          <li><a href="menu.html"    class="hover:text-toast-gold transition">Menu</a></li>
+          <li><a href="gallery.html" class="hover:text-toast-gold transition">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-toast-gold transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Order Online</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Zomato</a></li>
+          <li><a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Swiggy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Find us</h4>
+        <p class="text-sm text-cream/80">Devendra Nagar, Raipur, Chhattisgarh</p>
+        <p class="text-sm text-cream/80 mt-1">Open daily · 9 AM — 11 PM</p>
+        <div class="flex gap-3 mt-4">
+          <a href="https://www.instagram.com/chaitoastco/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/instagram.svg" class="w-5 h-5" alt=""/>
+          </a>
+          <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" aria-label="Zomato" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/zomato.svg" class="w-5 h-5" alt=""/>
+          </a>
+          <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" aria-label="Swiggy" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/swiggy.svg" class="w-5 h-5" alt=""/>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 pt-6 border-t border-cream/15 flex flex-col md:flex-row justify-between gap-2 text-xs text-cream/60 relative">
+      <span>© <span data-year></span> Chai Toast Co. All rights reserved.</span>
+      <span class="font-deva text-toast-gold">चाय • कहानी • अपनापन</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <!-- jQuery + turn.js for the flipbook -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+  <script src="js/menu-flip.js"></script>
+</body>
+</html>

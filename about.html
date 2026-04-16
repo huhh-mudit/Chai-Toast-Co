@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About Us — Chai Toast Co. | A Women-Run Cafe in Raipur</title>
+  <meta name="description" content="The story behind Chai Toast Co. — a women-led cafe brewing comfort and community in Raipur." />
+  <meta name="theme-color" content="#5C2E0E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'chai-brown': '#5C2E0E', 'terracotta': '#A0522D', 'toast-gold': '#D69E2E',
+          'cream': '#FBF6EC', 'milk': '#FFF8EB', 'leaf-green': '#3F6B3A', 'ink': '#2B1810',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans:  ['Poppins', 'system-ui', 'sans-serif'],
+          deva:  ['"Tiro Devanagari Hindi"', '"Hind"', 'serif'],
+        }
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/logo/logo.png" />
+</head>
+<body class="bg-cream text-ink">
+
+  <!-- ============= NAV ============= -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-chai-brown/10">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-12 w-auto" />
+        <div class="leading-tight hidden sm:block">
+          <div class="font-serif text-chai-brown text-lg">Chai Toast Co.</div>
+          <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-chai-brown font-medium">
+        <a href="index.html"   class="hover:text-terracotta transition">Home</a>
+        <a href="about.html"   class="nav-link-active">About</a>
+        <a href="menu.html"    class="hover:text-terracotta transition">Menu</a>
+        <a href="gallery.html" class="hover:text-terracotta transition">Gallery</a>
+        <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
+        <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
+      </nav>
+      <button id="nav-burger" aria-label="Open menu" aria-expanded="false" class="md:hidden text-chai-brown p-2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+  <aside id="nav-panel" class="nav-panel">
+    <div class="p-6 flex flex-col gap-5 font-medium">
+      <a href="index.html">Home</a>
+      <a href="about.html"   class="text-toast-gold">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- ============= HERO ============= -->
+    <section class="relative overflow-hidden py-16 md:py-24">
+      <div class="absolute inset-0 bg-paisley opacity-25 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-chai-leaves opacity-15 pointer-events-none"></div>
+      <div class="rangoli-corner top-right hidden md:block" aria-hidden="true"></div>
+      <div class="max-w-4xl mx-auto px-5 text-center relative reveal">
+        <p class="font-deva text-toast-gold text-lg md:text-xl mb-3">हमारी कहानी</p>
+        <h1 class="font-serif text-chai-brown leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.6rem);">
+          A cafe brewed on warmth, run with heart.
+        </h1>
+        <p class="mt-5 text-ink/75 text-lg max-w-2xl mx-auto">
+          What started as a small dream in Raipur, a year ago, is today a much-loved corner
+          for chai lovers, students, and families alike.
+        </p>
+      </div>
+      <span class="deva-flourish mt-4" aria-hidden="true"></span>
+    </section>
+
+    <!-- ============= STORY ============= -->
+    <section class="py-12 md:py-16 relative">
+      <div class="absolute inset-0 bg-chai-ring opacity-20 pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto px-5 space-y-6 text-lg leading-relaxed text-ink/85 reveal relative">
+        <p>
+          Chai Toast Co. was born out of a simple belief — that the smallest moments,
+          a hot cutting chai with a slice of buttery toast, can stitch the day together.
+          We opened our doors in <!-- TODO: confirm month/year -->2024, in the heart of Raipur,
+          with one tiny kitchen and a long list of family recipes.
+        </p>
+        <p>
+          Every plate that leaves our counter is the work of a kitchen run entirely by women —
+          home cooks, mothers, and dreamers who pour their grandmothers' wisdom into your cup.
+          That, more than anything else, is what makes the chai taste the way it does.
+        </p>
+        <p>
+          A year on, we've grown into a small but spirited team — and a community of
+          regulars who feel as much at home here as we do. Whether you're nineteen and
+          chasing assignment deadlines, or sixty and chasing nostalgia, there's a seat,
+          a song, and a steaming cup with your name on it.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============= WOMEN-RUN USP BAND ============= -->
+    <section class="py-16 md:py-20 bg-chai-brown text-cream relative overflow-hidden">
+      <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+      <div class="rangoli-corner top-left hidden lg:block" style="opacity:.1" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-right hidden lg:block" style="opacity:.1" aria-hidden="true"></div>
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 relative grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal-left">
+          <p class="font-deva text-toast-gold text-lg mb-2">हमारी पहचान</p>
+          <h2 class="font-serif text-3xl md:text-4xl">A 100% women-run kitchen.</h2>
+          <p class="mt-5 text-cream/85 text-lg leading-relaxed">
+            From the prep counter to the final pour, every dish at Chai Toast Co. is made by women.
+            It's not a marketing line — it's our heart and our hiring policy. We're proud to
+            create steady livelihoods, a safe workplace, and food made with quiet, skilled hands.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-4 reveal-right">
+          <div class="stat-card">
+            <div class="font-serif text-toast-gold text-3xl">100%</div>
+            <div class="text-xs uppercase tracking-wider text-cream/70 mt-1">Women-led<br/>kitchen</div>
+          </div>
+          <div class="stat-card">
+            <div class="font-serif text-toast-gold text-3xl">1 yr</div>
+            <div class="text-xs uppercase tracking-wider text-cream/70 mt-1">Brewing<br/>strong</div>
+          </div>
+          <div class="stat-card">
+            <div class="font-serif text-toast-gold text-3xl">All</div>
+            <div class="text-xs uppercase tracking-wider text-cream/70 mt-1">Welcome<br/>here</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= VALUES ============= -->
+    <section class="py-16 md:py-20 relative overflow-hidden">
+      <div class="absolute inset-0 bg-chai-leaves opacity-12 pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 relative">
+        <div class="text-center mb-12 reveal">
+          <p class="font-deva text-toast-gold mb-1">हमारे मूल्य</p>
+          <h2 class="font-serif text-chai-brown text-3xl md:text-4xl">What we stand for</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 reveal-stagger">
+          <div class="card text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-toast-gold/20 flex items-center justify-center text-2xl">🌿</div>
+            <h3 class="font-serif text-xl text-chai-brown mt-4">Quality, every cup</h3>
+            <p class="text-sm text-ink/70 mt-2">Whole spices, fresh milk, no shortcuts. The chai you remember from home, every single time.</p>
+          </div>
+          <div class="card text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-toast-gold/20 flex items-center justify-center text-2xl">🤲</div>
+            <h3 class="font-serif text-xl text-chai-brown mt-4">Hospitality first</h3>
+            <p class="text-sm text-ink/70 mt-2">Walk in a guest, leave a friend. We mean that. Even when we're slammed on a Sunday.</p>
+          </div>
+          <div class="card text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-toast-gold/20 flex items-center justify-center text-2xl">🫶</div>
+            <h3 class="font-serif text-xl text-chai-brown mt-4">Community at heart</h3>
+            <p class="text-sm text-ink/70 mt-2">A cafe is only as warm as the people in it. We're proud of ours — staff, regulars, and first-timers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= FOUNDER QUOTE ============= -->
+    <section class="py-12 md:py-16 bg-milk relative overflow-hidden">
+      <div class="absolute inset-0 bg-spice-motif opacity-20 pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto px-5 text-center reveal relative">
+        <span class="deva-flourish" aria-hidden="true"></span>
+        <div class="relative">
+          <span class="deco-quote text-chai-brown" style="opacity:0.08;font-size:8rem;top:-40px;left:50%;transform:translateX(-50%)">"</span>
+          <p class="font-serif italic text-2xl md:text-3xl text-chai-brown leading-relaxed relative z-10">
+            "We didn't set out to build a cafe. We set out to make people feel at home —
+            the cafe is just where it happens."
+          </p>
+        </div>
+        <!-- TODO: replace with owner's actual name + 1-line attribution -->
+        <footer class="mt-6 text-sm text-ink/65 uppercase tracking-widest">— The Founder, Chai Toast Co.</footer>
+      </div>
+    </section>
+
+    <!-- ============= TEAM PHOTO ============= -->
+    <section class="py-16 md:py-20 relative">
+      <div class="absolute inset-0 bg-chai-ring opacity-20 pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 relative">
+        <div class="text-center mb-10 reveal">
+          <p class="font-deva text-toast-gold mb-1">हमारी टीम</p>
+          <h2 class="font-serif text-chai-brown text-3xl md:text-4xl">The team behind your cup</h2>
+          <p class="mt-3 text-ink/70 max-w-xl mx-auto">The owner with our wonderful kitchen and front-of-house staff.</p>
+        </div>
+        <!-- TODO: replace this placeholder block with a real group photo (recommended ~1600x900) -->
+        <figure class="reveal">
+          <div class="aspect-[16/9] rounded-3xl bg-toast-gold/15 relative overflow-hidden border-4 border-cream shadow-xl">
+            <div class="absolute inset-0 bg-paisley opacity-20"></div>
+            <div class="absolute inset-0 bg-chai-leaves opacity-15"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-chai-brown/60 font-medium">
+              Team photo coming soon
+            </div>
+          </div>
+          <figcaption class="text-center text-sm text-ink/60 mt-3">
+            Our owner with the team that makes it all happen, every single day.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============= CTA ============= -->
+    <section class="py-16 md:py-20 bg-chai-brown text-cream relative overflow-hidden">
+      <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+      <div class="rangoli-corner top-right hidden lg:block" style="opacity:.08" aria-hidden="true"></div>
+      <div class="max-w-3xl mx-auto px-5 text-center relative reveal">
+        <h2 class="font-serif text-3xl md:text-4xl">Come visit, we'll save you a seat.</h2>
+        <p class="mt-3 text-cream/80">Devendra Nagar, Raipur · Open daily 9 AM — 11 PM</p>
+        <div class="mt-7 flex flex-wrap gap-3 justify-center">
+          <a href="contact.html" class="btn-primary !bg-toast-gold !text-chai-brown">Get Directions</a>
+          <a href="menu.html" class="btn-secondary !text-cream !border-cream">See the Menu</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="bg-chai-brown text-cream/90 pt-14 pb-8 relative overflow-hidden border-t border-cream/10">
+    <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-4 gap-10 relative">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-14 w-auto bg-cream rounded-full p-1" />
+          <div>
+            <div class="font-serif text-lg">Chai Toast Co.</div>
+            <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-cream/70">A women-run cafe in Raipur, brewing comfort one cup at a time.</p>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Explore</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html"   class="hover:text-toast-gold transition">Home</a></li>
+          <li><a href="about.html"   class="hover:text-toast-gold transition">About Us</a></li>
+          <li><a href="menu.html"    class="hover:text-toast-gold transition">Menu</a></li>
+          <li><a href="gallery.html" class="hover:text-toast-gold transition">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-toast-gold transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Order Online</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Zomato</a></li>
+          <li><a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Swiggy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-toast-gold mb-3">Find us</h4>
+        <p class="text-sm text-cream/80">Devendra Nagar, Raipur, Chhattisgarh</p>
+        <p class="text-sm text-cream/80 mt-1">Open daily · 9 AM — 11 PM</p>
+        <div class="flex gap-3 mt-4">
+          <a href="https://www.instagram.com/chaitoastco/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/instagram.svg" class="w-5 h-5" alt=""/>
+          </a>
+          <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" aria-label="Zomato" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/zomato.svg" class="w-5 h-5" alt=""/>
+          </a>
+          <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" aria-label="Swiggy" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
+            <img src="assets/icons/swiggy.svg" class="w-5 h-5" alt=""/>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 pt-6 border-t border-cream/15 flex flex-col md:flex-row justify-between gap-2 text-xs text-cream/60 relative">
+      <span>© <span data-year></span> Chai Toast Co. All rights reserved.</span>
+      <span class="font-deva text-toast-gold">चाय • कहानी • अपनापन</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
