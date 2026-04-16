@@ -1,0 +1,824 @@
+/* ==========================================================================
+   Chai Toast Co. — Custom styles (beyond Tailwind)
+   ========================================================================== */
+
+:root {
+  --chai-brown: #5C2E0E;
+  --terracotta: #A0522D;
+  --toast-gold: #D69E2E;
+  --cream: #FBF6EC;
+  --milk: #FFF8EB;
+  --leaf-green: #3F6B3A;
+  --ink: #2B1810;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+.font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-devanagari   { font-family: 'Tiro Devanagari Hindi', 'Hind', serif; }
+
+/* ---------- Texture utility backgrounds ---------- */
+.bg-paisley {
+  background-image: url('../assets/textures/paisley.svg');
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+.bg-grain {
+  background-image: url('../assets/textures/grain.svg');
+  background-repeat: repeat;
+  background-size: 300px 300px;
+}
+.bg-cream-grain {
+  background-color: var(--cream);
+  background-image: url('../assets/textures/grain.svg');
+  background-blend-mode: multiply;
+  background-size: 300px 300px;
+}
+.bg-chai-leaves {
+  background-image: url('../assets/textures/chai-leaves.svg');
+  background-repeat: repeat;
+  background-size: 300px 300px;
+}
+.bg-spice-motif {
+  background-image: url('../assets/textures/spice-motif.svg');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+.bg-chai-ring {
+  background-image: url('../assets/textures/chai-ring.svg');
+  background-repeat: repeat;
+  background-size: 300px 300px;
+}
+
+/* ---------- Rangoli corner decoration ---------- */
+.rangoli-corner {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: url('../assets/textures/rangoli-corner.svg') no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+.rangoli-corner.top-left { top: 0; left: 0; }
+.rangoli-corner.top-right { top: 0; right: 0; transform: scaleX(-1); }
+.rangoli-corner.bottom-left { bottom: 0; left: 0; transform: scaleY(-1); }
+.rangoli-corner.bottom-right { bottom: 0; right: 0; transform: scale(-1); }
+
+/* ---------- Mandala divider ---------- */
+.mandala-divider {
+  display: block;
+  margin: 2rem auto;
+  width: 240px;
+  height: 28px;
+  background: url('../assets/textures/mandala-divider.svg') center/contain no-repeat;
+}
+
+/* ---------- Deva flourish divider ---------- */
+.deva-flourish {
+  display: block;
+  margin: 2.5rem auto;
+  width: 320px;
+  height: 48px;
+  background: url('../assets/textures/deva-flourish.svg') center/contain no-repeat;
+}
+
+/* ==========================================================================
+   First-load Hero Animation Overlay
+   Completely redesigned to match the actual logo:
+   - Circular brush-stroke ring drawing itself
+   - Chai glass fading in  
+   - Toast sliding/dipping into the glass
+   - "चाय Toast Co." text popping in
+   - Full logo assembled → transition to page
+   ========================================================================== */
+#hero-loader {
+  position: fixed; inset: 0;
+  z-index: 9999;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 600ms ease, transform 700ms cubic-bezier(.7,.0,.3,1);
+}
+#hero-loader::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url('../assets/textures/chai-leaves.svg');
+  background-size: 300px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+#hero-loader.lift {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+#hero-loader .stage {
+  position: relative;
+  width: min(380px, 85vw);
+  height: min(380px, 85vw);
+}
+
+/* Animated SVG circle ring (brush-stroke style) */
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: ringFadeIn 0.3s 0.1s ease forwards;
+}
+.loader-ring svg {
+  width: 100%;
+  height: 100%;
+}
+.loader-ring .ring-path {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: drawRing 1.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.loader-ring .ring-path-gold {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: drawRingGold 1.2s 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes ringFadeIn {
+  to { opacity: 1; }
+}
+@keyframes drawRing {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes drawRingGold {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Chai Glass */
+.loader-chai-glass {
+  position: absolute;
+  left: 18%;
+  top: 22%;
+  width: 22%;
+  opacity: 0;
+  transform: scale(0.6) translateY(20px);
+  animation: glassAppear 0.7s 1.2s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes glassAppear {
+  0%   { opacity: 0; transform: scale(0.6) translateY(20px); }
+  60%  { opacity: 1; transform: scale(1.05) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Toast piece sliding in */
+.loader-toast-piece {
+  position: absolute;
+  left: 15%;
+  top: 18%;
+  width: 18%;
+  opacity: 0;
+  transform: translateX(-60px) translateY(-10px) rotate(-25deg);
+  animation: toastSlide 0.8s 1.8s cubic-bezier(.6,.0,.4,1) forwards;
+}
+@keyframes toastSlide {
+  0%   { opacity: 0; transform: translateX(-60px) translateY(-10px) rotate(-25deg); }
+  40%  { opacity: 1; transform: translateX(0) translateY(-5px) rotate(-10deg); }
+  100% { opacity: 1; transform: translateX(5px) translateY(5px) rotate(-5deg); }
+}
+
+/* Brand text "चाय Toast Co." */
+.loader-brandtext {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: brandTextPop 0.8s 2.4s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.loader-brandtext .deva-text {
+  font-family: 'Tiro Devanagari Hindi', 'Hind', serif;
+  font-size: clamp(1.6rem, 6vw, 2.8rem);
+  color: var(--chai-brown);
+  font-weight: 700;
+  line-height: 1;
+}
+.loader-brandtext .english-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 7vw, 3.2rem);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0.15em;
+}
+.loader-brandtext .co-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1rem, 4vw, 1.8rem);
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 0.1em;
+}
+@keyframes brandTextPop {
+  0%   { opacity: 0; transform: scale(0.8) rotate(-3deg); }
+  50%  { opacity: 1; transform: scale(1.05) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* Full logo final pop (replaces the text + SVG elements) */
+.loader-logo {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transform: scale(.4);
+  animation: logoPop .9s 3.0s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.loader-logo img { width: 82%; height: auto; filter: drop-shadow(0 8px 24px rgba(92,46,14,.2)); }
+@keyframes logoPop {
+  0%   { opacity: 0; transform: scale(.4) rotate(-8deg); }
+  60%  { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* Hide earlier elements when logo pops */
+.loader-logo.visible ~ .loader-ring,
+.loader-logo.visible ~ .loader-chai-glass,
+.loader-logo.visible ~ .loader-toast-piece,
+.loader-logo.visible ~ .loader-brandtext {
+  opacity: 0 !important;
+}
+
+/* Tagline below animation */
+.loader-tagline {
+  position: absolute;
+  bottom: clamp(40px, 8vh, 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Tiro Devanagari Hindi', 'Hind', serif;
+  font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+  color: var(--toast-gold);
+  opacity: 0;
+  animation: taglineFade 0.8s 3.4s ease forwards;
+  white-space: nowrap;
+}
+@keyframes taglineFade {
+  to { opacity: 0.7; }
+}
+
+/* Skip hint */
+.loader-skip {
+  position: absolute;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--chai-brown);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .4;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+.loader-skip:hover { opacity: 0.8; }
+
+/* ==========================================================================
+   Slow rotating chai (hero accent)
+   ========================================================================== */
+.spin-slow { animation: spin 60s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.float-y { animation: floatY 6s ease-in-out infinite; }
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.float-gentle { animation: floatGentle 8s ease-in-out infinite; }
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-6px) rotate(1deg); }
+  50%      { transform: translateY(-12px) rotate(0deg); }
+  75%      { transform: translateY(-6px) rotate(-1deg); }
+}
+
+/* Pulse glow for accents */
+.pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(214,158,46,0.2)); }
+  50%      { filter: drop-shadow(0 0 24px rgba(214,158,46,0.5)); }
+}
+
+/* Steam */
+.steam {
+  position: absolute;
+  width: 8px; height: 32px;
+  background: linear-gradient(to top, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%);
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: steamRise 3.5s ease-in-out infinite;
+  opacity: 0;
+}
+.steam.s2 { animation-delay: 1.2s; left: 14px; }
+.steam.s3 { animation-delay: 2.4s; left: -14px; }
+@keyframes steamRise {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  30%  { opacity: .8; }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.6); }
+}
+
+/* ==========================================================================
+   Floating decorative particles (inline SVG chai elements)
+   ========================================================================== */
+.floating-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+}
+.floating-decor.leaf {
+  width: 40px;
+  height: 40px;
+  animation: floatLeaf 12s ease-in-out infinite;
+}
+.floating-decor.spice {
+  width: 30px;
+  height: 30px;
+  animation: floatSpice 10s ease-in-out infinite;
+}
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-15px) rotate(5deg); }
+  50%      { transform: translateY(-8px) rotate(-3deg); }
+  75%      { transform: translateY(-20px) rotate(4deg); }
+}
+@keyframes floatSpice {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%      { transform: translateY(-12px) rotate(-8deg); }
+  66%      { transform: translateY(-6px) rotate(6deg); }
+}
+
+/* ==========================================================================
+   Scroll reveal — enhanced with stagger support
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Staggered children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.3s; }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.4s; }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.5s; }
+.reveal-stagger.visible > *:nth-child(7) { transition-delay: 0.6s; }
+.reveal-stagger.visible > *:nth-child(8) { transition-delay: 0.7s; }
+.reveal-stagger.visible > * { opacity: 1; transform: none; }
+
+/* Reveal from left/right */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   Testimonials carousel
+   ========================================================================== */
+.carousel-track {
+  display: flex;
+  transition: transform .6s cubic-bezier(.4,.0,.2,1);
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  padding: 0 1rem;
+}
+.carousel-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(214,158,46,.3);
+  transition: background .3s, transform .3s;
+  border: none;
+  cursor: pointer;
+}
+.carousel-dot.active {
+  background: var(--toast-gold);
+  transform: scale(1.3);
+}
+
+/* ==========================================================================
+   Buttons — enhanced with subtle shimmer
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.6rem;
+  background: var(--chai-brown);
+  color: var(--cream);
+  border-radius: 999px;
+  border: none;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: .03em;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+  box-shadow: 0 4px 14px rgba(92,46,14,.25);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent);
+  transition: left .5s ease;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover { background: var(--terracotta); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(92,46,14,.35); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.6rem;
+  background: transparent;
+  color: var(--chai-brown);
+  border: 1.5px solid var(--chai-brown);
+  border-radius: 999px;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.btn-secondary:hover { background: var(--chai-brown); color: var(--cream); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(92,46,14,.2); }
+
+/* ==========================================================================
+   Cards — enhanced hover with subtle shine
+   ========================================================================== */
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 24px rgba(92,46,14,.08);
+  transition: transform .35s cubic-bezier(.25,.46,.45,.94), box-shadow .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at center, rgba(214,158,46,0.06) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(92,46,14,.18); }
+
+/* ==========================================================================
+   Mobile nav
+   ========================================================================== */
+.nav-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(80vw, 320px);
+  background: var(--chai-brown);
+  color: var(--cream);
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+  z-index: 80;
+  overflow-y: auto;
+}
+.nav-panel.open { transform: translateX(0); }
+.nav-panel a {
+  transition: color .2s, padding-left .2s;
+}
+.nav-panel a:hover {
+  color: var(--toast-gold);
+  padding-left: 0.5rem;
+}
+.nav-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+  z-index: 70;
+}
+.nav-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.nav-link-active {
+  position: relative;
+}
+.nav-link-active::after {
+  content: ""; display: block;
+  height: 2.5px; width: 100%;
+  background: var(--toast-gold);
+  margin-top: 4px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Menu (turn.js) overrides
+   ========================================================================== */
+.menu-book-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+  perspective: 2000px;
+}
+#menu-book {
+  background: var(--milk);
+  box-shadow: 0 20px 50px rgba(92,46,14,.25);
+}
+#menu-book .page {
+  background: var(--milk);
+  background-image: url('../assets/textures/grain.svg');
+  background-size: 300px;
+  background-blend-mode: multiply;
+  padding: 32px 28px;
+  color: var(--ink);
+  box-shadow: inset 0 0 30px rgba(92,46,14,.08);
+  overflow: hidden;
+}
+#menu-book .page.cover {
+  background: var(--chai-brown);
+  background-image: url('../assets/textures/paisley.svg');
+  background-size: 200px;
+  color: var(--cream);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+}
+#menu-book .page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--chai-brown);
+  border-bottom: 2px solid var(--toast-gold);
+  padding-bottom: .5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+#menu-book .menu-item {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px dotted rgba(92,46,14,.25);
+  font-size: .92rem;
+}
+#menu-book .menu-item .name { font-weight: 500; }
+#menu-book .menu-item .price { color: var(--terracotta); font-weight: 600; white-space: nowrap; }
+#menu-book .menu-item .desc { display: block; font-size: .75rem; color: rgba(43,24,16,.65); margin-top: .15rem; }
+
+.menu-controls {
+  display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;
+}
+.menu-controls button {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--chai-brown);
+  color: var(--cream);
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .2s, transform .2s;
+}
+.menu-controls button:hover { background: var(--terracotta); transform: scale(1.05); }
+.menu-page-indicator { font-size: .85rem; color: var(--chai-brown); align-self: center; }
+
+/* ==========================================================================
+   Gallery lightbox — enhanced with smoother transitions
+   ========================================================================== */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(20,10,5,.92);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 9000;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.lightbox.open { display: flex; opacity: 1; }
+.lightbox img {
+  max-width: 90vw; max-height: 85vh;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+  transition: transform .3s ease;
+}
+.lightbox-btn {
+  position: absolute;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  border-radius: 50%;
+  width: 48px; height: 48px;
+  border: 1px solid rgba(255,255,255,.15);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  transition: background .2s, transform .2s;
+}
+.lightbox-btn:hover { background: rgba(255,255,255,.25); transform: scale(1.1); }
+.lightbox-btn.close { top: 24px; right: 24px; }
+.lightbox-btn.prev  { left: 24px; top: 50%; transform: translateY(-50%); }
+.lightbox-btn.next  { right: 24px; top: 50%; transform: translateY(-50%); }
+.lightbox-btn.prev:hover { transform: translateY(-50%) scale(1.1); }
+.lightbox-btn.next:hover { transform: translateY(-50%) scale(1.1); }
+
+/* Gallery tiles */
+.gallery-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #e9dcc7;
+  aspect-ratio: 1 / 1;
+}
+.gallery-tile.tall { aspect-ratio: 3 / 4; }
+.gallery-tile.wide { aspect-ratio: 4 / 3; }
+.gallery-tile img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.gallery-tile:hover img { transform: scale(1.08); }
+.gallery-tile::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(92,46,14,.55));
+  opacity: 0;
+  transition: opacity .3s;
+}
+.gallery-tile:hover::after { opacity: 1; }
+
+/* Filter chips */
+.filter-chip {
+  padding: .45rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--chai-brown);
+  color: var(--chai-brown);
+  background: transparent;
+  font-family: inherit;
+  font-size: .85rem;
+  transition: all .25s ease;
+  cursor: pointer;
+}
+.filter-chip.active, .filter-chip:hover {
+  background: var(--chai-brown);
+  color: var(--cream);
+  box-shadow: 0 4px 12px rgba(92,46,14,.2);
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.field {
+  display: block;
+  width: 100%;
+  padding: .85rem 1rem;
+  background: #fff;
+  border: 1.5px solid rgba(92,46,14,.2);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: .95rem;
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--toast-gold);
+  box-shadow: 0 0 0 3px rgba(214,158,46,.2);
+}
+.field-label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--chai-brown);
+  margin-bottom: .35rem;
+}
+.form-msg { display: none; padding: .85rem 1rem; border-radius: 12px; font-size: .9rem; margin-top: 1rem; }
+.form-msg.success { background: rgba(63,107,58,.12); color: var(--leaf-green); border: 1px solid var(--leaf-green); display: block; }
+.form-msg.error   { background: rgba(160,82,45,.12); color: var(--terracotta); border: 1px solid var(--terracotta); display: block; }
+
+/* ==========================================================================
+   Sticky mobile order bar (menu page)
+   ========================================================================== */
+.sticky-order-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  display: flex;
+  background: var(--chai-brown);
+  color: var(--cream);
+  padding: .6rem .8rem;
+  gap: .6rem;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.18);
+}
+.sticky-order-bar a {
+  flex: 1;
+  text-align: center;
+  padding: .7rem .5rem;
+  border-radius: 10px;
+  background: var(--terracotta);
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--cream);
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.sticky-order-bar a:hover { background: var(--toast-gold); color: var(--chai-brown); }
+@media (min-width: 768px) { .sticky-order-bar { display: none; } }
+
+/* ==========================================================================
+   Section separators & decorative elements
+   ========================================================================== */
+.section-wave {
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  line-height: 0;
+}
+.section-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Decorative quote mark */
+.deco-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--toast-gold);
+  opacity: 0.2;
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Gradient text for accents */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--toast-gold), var(--terracotta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   Counter stats animation (about page)
+   ========================================================================== */
+.stat-card {
+  text-align: center;
+  background: rgba(251,246,236,.05);
+  border: 1px solid rgba(251,246,236,.1);
+  border-radius: 20px;
+  padding: 1.5rem 1rem;
+  backdrop-filter: blur(4px);
+  transition: transform .3s ease, border-color .3s;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--toast-gold);
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .spin-slow, .float-y, .float-gentle, .steam, .pulse-glow, .floating-decor { animation: none !important; }
+  .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+}
