@@ -39,7 +39,7 @@
         <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-12 w-auto" />
         <div class="leading-tight hidden sm:block">
           <div class="font-serif text-chai-brown text-lg">Chai Toast Co.</div>
-          <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+          <div class="font-deva text-toast-gold text-xs">यहाँ मैं पिघल गया</div>
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-chai-brown font-medium">
@@ -48,7 +48,7 @@
         <a href="menu.html"    class="hover:text-terracotta transition">Menu</a>
         <a href="gallery.html" class="nav-link-active">Gallery</a>
         <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
-        <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
+        <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
       </nav>
       <button id="nav-burger" aria-label="Open menu" aria-expanded="false" class="md:hidden text-chai-brown p-2">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -65,7 +65,7 @@
       <a href="menu.html">Menu</a>
       <a href="gallery.html" class="text-toast-gold">Gallery</a>
       <a href="contact.html">Contact</a>
-      <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
+      <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
     </div>
   </aside>
 
@@ -74,7 +74,7 @@
     <!-- ============= HEADER ============= -->
     <section class="relative overflow-hidden py-12 md:py-16">
       <div class="absolute inset-0 bg-paisley opacity-25 pointer-events-none"></div>
-      <div class="absolute inset-0 bg-chai-leaves opacity-12 pointer-events-none"></div>
+      <div class="rangoli-corner top-left hidden md:block" aria-hidden="true"></div>
       <div class="rangoli-corner top-right hidden md:block" aria-hidden="true"></div>
       <div class="max-w-3xl mx-auto px-5 text-center relative reveal">
         <p class="font-deva text-toast-gold text-lg mb-2">हमारी झलक</p>
@@ -84,7 +84,7 @@
         <p class="mt-4 text-ink/75">
           A small window into what happens between the kettle, the counter, and the corner table.
         </p>
-        <span class="deva-flourish mt-4" aria-hidden="true"></span>
+        <span class="mandala-divider mt-6" aria-hidden="true"></span>
       </div>
     </section>
 
@@ -99,8 +99,10 @@
     </section>
 
     <!-- ============= GRID ============= -->
-    <section class="py-10 md:py-14">
-      <div id="gallery-grid" class="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+    <section class="py-10 md:py-14 relative overflow-hidden">
+      <div class="rangoli-corner bottom-left hidden lg:block" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-right hidden lg:block" aria-hidden="true"></div>
+      <div id="gallery-grid" class="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 relative">
         <!-- TODO: replace placeholder tiles with real photos.
              For each: set img src to assets/images/your-photo.jpg, add an alt, and set data-cat to one of: food | vibe | events. -->
         <figure class="gallery-tile tall" data-cat="food">
@@ -156,7 +158,8 @@
 
     <!-- ============= INSTAGRAM CTA ============= -->
     <section class="py-12 md:py-16 bg-milk relative overflow-hidden">
-      <div class="absolute inset-0 bg-spice-motif opacity-20 pointer-events-none"></div>
+      <div class="rangoli-corner top-left hidden lg:block" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-right hidden lg:block" aria-hidden="true"></div>
       <div class="max-w-3xl mx-auto px-5 text-center reveal relative">
         <p class="font-deva text-toast-gold mb-1">हमें फॉलो करें</p>
         <h2 class="font-serif text-chai-brown text-3xl">More on Instagram</h2>
@@ -181,14 +184,13 @@
   <!-- ============= FOOTER ============= -->
   <footer class="bg-chai-brown text-cream/90 pt-14 pb-8 relative overflow-hidden">
     <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
-    <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-4 gap-10 relative">
       <div>
         <div class="flex items-center gap-3">
           <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-14 w-auto bg-cream rounded-full p-1" />
           <div>
             <div class="font-serif text-lg">Chai Toast Co.</div>
-            <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+            <div class="font-deva text-toast-gold text-xs">यहाँ मैं पिघल गया</div>
           </div>
         </div>
         <p class="mt-4 text-sm text-cream/70">A women-run cafe in Raipur, brewing comfort one cup at a time.</p>
@@ -196,30 +198,26 @@
       <div>
         <h4 class="font-serif text-toast-gold mb-3">Explore</h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="index.html"   class="hover:text-toast-gold transition">Home</a></li>
-          <li><a href="about.html"   class="hover:text-toast-gold transition">About Us</a></li>
-          <li><a href="menu.html"    class="hover:text-toast-gold transition">Menu</a></li>
-          <li><a href="gallery.html" class="hover:text-toast-gold transition">Gallery</a></li>
-          <li><a href="contact.html" class="hover:text-toast-gold transition">Contact</a></li>
+          <li><a href="index.html"   class="hover:text-toast-gold">Home</a></li>
+          <li><a href="about.html"   class="hover:text-toast-gold">About Us</a></li>
+          <li><a href="menu.html"    class="hover:text-toast-gold">Menu</a></li>
+          <li><a href="gallery.html" class="hover:text-toast-gold">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-toast-gold">Contact</a></li>
         </ul>
       </div>
       <div>
         <h4 class="font-serif text-toast-gold mb-3">Order Online</h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Zomato</a></li>
-          <li><a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Swiggy</a></li>
+          <li><a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="hover:text-toast-gold">Swiggy</a></li>
         </ul>
       </div>
       <div>
         <h4 class="font-serif text-toast-gold mb-3">Find us</h4>
         <p class="text-sm text-cream/80">Devendra Nagar, Raipur, Chhattisgarh</p>
-        <p class="text-sm text-cream/80 mt-1">Open daily · 9 AM — 11 PM</p>
+        <p class="text-sm text-cream/80 mt-1">Open daily · 10 AM — 10 PM</p>
         <div class="flex gap-3 mt-4">
           <a href="https://www.instagram.com/chaitoastco/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
             <img src="assets/icons/instagram.svg" class="w-5 h-5" alt=""/>
-          </a>
-          <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" aria-label="Zomato" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
-            <img src="assets/icons/zomato.svg" class="w-5 h-5" alt=""/>
           </a>
           <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" aria-label="Swiggy" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
             <img src="assets/icons/swiggy.svg" class="w-5 h-5" alt=""/>

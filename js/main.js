@@ -1,10 +1,9 @@
 /* Chai Toast Co. — shared site behavior
    - Mobile nav (hamburger + slide-in panel)
-   - Smooth scroll-reveal via IntersectionObserver (supports .reveal, .reveal-left, .reveal-right, .reveal-stagger)
+   - Smooth scroll-reveal via IntersectionObserver
    - Testimonial carousel (auto-rotate, dots, swipe)
    - Gallery filter + lightbox (only initialized if those elements exist)
    - Current year in footer
-   - Parallax-subtle floating decorations
 */
 (function () {
   /* ---------------------- Year ---------------------- */
@@ -29,9 +28,8 @@
   backdrop?.addEventListener('click', closeNav);
   panel?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
 
-  /* ---------------------- Scroll reveal (enhanced) ---------------------- */
-  const revealSelectors = '.reveal, .reveal-left, .reveal-right, .reveal-stagger';
-  const reveals = document.querySelectorAll(revealSelectors);
+  /* ---------------------- Scroll reveal ---------------------- */
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-stagger');
   if (reveals.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
@@ -40,39 +38,20 @@
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.12 });
     reveals.forEach(r => io.observe(r));
   } else {
     reveals.forEach(r => r.classList.add('visible'));
   }
 
-  /* ---------------------- Subtle parallax on scroll ---------------------- */
-  const parallaxElements = document.querySelectorAll('[data-parallax]');
-  if (parallaxElements.length) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          parallaxElements.forEach(el => {
-            const speed = parseFloat(el.dataset.parallax) || 0.05;
-            const rect = el.getBoundingClientRect();
-            const offset = (rect.top + scrollY) * speed;
-            el.style.transform = `translateY(${scrollY * speed - offset}px)`;
-          });
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
-
   /* ---------------------- Testimonials carousel ---------------------- */
   const carousel = document.querySelector('[data-carousel]');
   if (carousel) {
-    const track = carousel.querySelector('.carousel-track');
-    const slides = carousel.querySelectorAll('.carousel-slide');
+    const track    = carousel.querySelector('.carousel-track');
+    const slides   = carousel.querySelectorAll('.carousel-slide');
     const dotsWrap = carousel.querySelector('[data-carousel-dots]');
+    const prevBtn  = carousel.querySelector('[data-carousel-prev]');
+    const nextBtn  = carousel.querySelector('[data-carousel-next]');
     let idx = 0, timer = null;
 
     // Build dots
@@ -80,7 +59,7 @@
       const d = document.createElement('button');
       d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
       d.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
-      d.addEventListener('click', () => go(i));
+      d.addEventListener('click', () => { go(i); restart(); });
       dotsWrap?.appendChild(d);
     });
     const dots = dotsWrap?.querySelectorAll('.carousel-dot') || [];
@@ -90,8 +69,12 @@
       track.style.transform = `translateX(-${idx * 100}%)`;
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
     };
-    const start = () => { timer = setInterval(() => go(idx + 1), 5500); };
-    const stop  = () => { clearInterval(timer); };
+    const start = () => { stop(); timer = setInterval(() => go(idx + 1), 5500); };
+    const stop  = () => { clearInterval(timer); timer = null; };
+    const restart = () => { stop(); start(); };
+
+    prevBtn?.addEventListener('click', () => { go(idx - 1); restart(); });
+    nextBtn?.addEventListener('click', () => { go(idx + 1); restart(); });
 
     carousel.addEventListener('mouseenter', stop);
     carousel.addEventListener('mouseleave', start);
@@ -166,19 +149,12 @@
       e.preventDefault();
       msg.className = 'form-msg';
       msg.textContent = '';
-      
-      // Add loading state to button
-      const btn = form.querySelector('button[type="submit"]');
-      const originalText = btn.textContent;
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
-      
       try {
         const data = new FormData(form);
         // If the form action is still the placeholder, simulate success.
         const action = form.getAttribute('action') || '';
         if (!action || action.includes('YOUR_FORMSPREE_ID')) {
-          await new Promise(r => setTimeout(r, 800));
+          await new Promise(r => setTimeout(r, 600));
           msg.textContent = 'Thanks! Your enquiry has been received. (Demo mode — wire up Formspree to actually deliver.)';
           msg.className = 'form-msg success';
           form.reset();
@@ -199,9 +175,6 @@
       } catch {
         msg.textContent = 'Sorry — something went wrong. Please try again, or call us directly.';
         msg.className = 'form-msg error';
-      } finally {
-        btn.textContent = originalText;
-        btn.disabled = false;
       }
     });
   }

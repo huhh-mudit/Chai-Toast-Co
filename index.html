@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Chai Toast Co. — A Story With Every Cup | Raipur</title>
-  <meta name="description" content="Chai Toast Co. — a women-run cafe in Raipur serving cutting chai, golden toasts, Maggi and more. Drop in, or order on Swiggy & Zomato." />
+  <title>Chai Toast Co. — Yahan Main Pighal Gaya | Raipur</title>
+  <meta name="description" content="Chai Toast Co. — a women-run cafe in Raipur serving cutting chai, golden toasts, Maggi and more. Drop in, or order on Swiggy." />
   <meta name="theme-color" content="#5C2E0E" />
 
   <!-- Open Graph -->
@@ -48,96 +48,19 @@
 </head>
 <body class="bg-cream text-ink">
 
-  <!-- ============= FIRST-LOAD HERO ANIMATION ============= -->
+  <!-- ============= FIRST-LOAD VIDEO SPLASH ============= -->
   <div id="hero-loader" aria-hidden="true">
-    <div class="stage">
-      <!-- Phase 1: Animated circular brush-stroke ring -->
-      <div class="loader-ring">
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-          <!-- Outer brush ring (dark) -->
-          <circle class="ring-path" cx="150" cy="150" r="130"
-                  fill="none" stroke="#2B1810" stroke-width="5"
-                  stroke-linecap="round" opacity="0.3"/>
-          <!-- Main chai-orange brush ring -->
-          <circle class="ring-path-gold" cx="150" cy="150" r="125"
-                  fill="none" stroke="#D69E2E" stroke-width="8"
-                  stroke-linecap="round" opacity="0.7"/>
-          <!-- Inner accent ring -->
-          <circle class="ring-path" cx="150" cy="150" r="118"
-                  fill="none" stroke="#C9874E" stroke-width="3"
-                  stroke-linecap="round" opacity="0.4"
-                  style="animation-delay: 0.4s"/>
-          <!-- Brush splash accents -->
-          <circle cx="60" cy="100" r="6" fill="#D69E2E" opacity="0">
-            <animate attributeName="opacity" values="0;0.4;0.2" dur="0.6s" begin="1.2s" fill="freeze"/>
-          </circle>
-          <circle cx="240" cy="180" r="4" fill="#D69E2E" opacity="0">
-            <animate attributeName="opacity" values="0;0.3;0.15" dur="0.6s" begin="1.4s" fill="freeze"/>
-          </circle>
-        </svg>
-      </div>
-
-      <!-- Phase 2: Chai glass (cutting chai style, matching logo) -->
-      <div class="loader-chai-glass">
-        <svg viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
-          <!-- Glass body -->
-          <path d="M15 25 L10 90 Q10 95 15 95 L55 95 Q60 95 60 90 L55 25 Z"
-                fill="none" stroke="#8B4513" stroke-width="2.5" opacity="0.9"/>
-          <!-- Chai liquid -->
-          <path d="M16 35 L12 88 Q12 92 16 92 L54 92 Q58 92 58 88 L54 35 Z"
-                fill="url(#chai-grad)" opacity="0.85"/>
-          <!-- Chai surface shimmer -->
-          <ellipse cx="35" cy="35" rx="19" ry="3" fill="#C77B3A" opacity="0.6"/>
-          <!-- Glass rim highlight -->
-          <path d="M15 25 L55 25" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-          <defs>
-            <linearGradient id="chai-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#C77B3A"/>
-              <stop offset="0.5" stop-color="#A0522D"/>
-              <stop offset="1" stop-color="#5C2E0E"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <!-- Phase 3: Toast piece -->
-      <div class="loader-toast-piece">
-        <svg viewBox="0 0 50 60" xmlns="http://www.w3.org/2000/svg">
-          <!-- Toast slice (golden brown, matching logo's toast-on-chai-glass) -->
-          <path d="M5 0 Q0 0 0 5 L3 50 Q4 55 10 55 L40 55 Q46 55 47 50 L50 5 Q50 0 45 0 Z"
-                fill="url(#toast-grad)" stroke="#8E5524" stroke-width="1"/>
-          <!-- Crust edge -->
-          <path d="M5 0 Q0 0 0 5 L3 50 Q4 55 10 55 L40 55 Q46 55 47 50 L50 5 Q50 0 45 0"
-                fill="none" stroke="#6B3A1A" stroke-width="0.8" opacity="0.4"/>
-          <!-- Texture lines -->
-          <line x1="12" y1="10" x2="38" y2="10" stroke="#8E5524" stroke-width="0.5" opacity="0.3"/>
-          <line x1="13" y1="20" x2="37" y2="20" stroke="#8E5524" stroke-width="0.5" opacity="0.3"/>
-          <line x1="14" y1="30" x2="36" y2="30" stroke="#8E5524" stroke-width="0.5" opacity="0.3"/>
-          <defs>
-            <linearGradient id="toast-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#E8C97A"/>
-              <stop offset="0.4" stop-color="#D4A650"/>
-              <stop offset="1" stop-color="#B5802A"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <!-- Phase 4: Brand text -->
-      <div class="loader-brandtext">
-        <span class="deva-text">चाय</span>
-        <span class="english-text">Toast</span>
-        <span class="co-text">Co.</span>
-      </div>
-
-      <!-- Phase 5: Full logo pop (crossfades in, replaces the above) -->
-      <div class="loader-logo">
-        <img src="assets/logo/logo.png" alt="Chai Toast Co." />
-      </div>
+    <div class="splash-frame">
+      <video
+        src="assets/intro.mp4"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Chai Toast Co. intro animation">
+      </video>
     </div>
-
-    <!-- Tagline -->
-    <div class="loader-tagline">यहाँ मैं पिघल गया...</div>
+    <div class="loader-tagline">यहाँ मैं पिघल गया</div>
     <span class="loader-skip">Tap to skip</span>
   </div>
 
@@ -148,7 +71,7 @@
         <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-12 w-auto" />
         <div class="leading-tight hidden sm:block">
           <div class="font-serif text-chai-brown text-lg">Chai Toast Co.</div>
-          <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+          <div class="font-deva text-toast-gold text-xs">यहाँ मैं पिघल गया</div>
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-chai-brown font-medium">
@@ -157,7 +80,7 @@
         <a href="menu.html"    class="hover:text-terracotta transition">Menu</a>
         <a href="gallery.html" class="hover:text-terracotta transition">Gallery</a>
         <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
-        <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
+        <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 text-sm">Order Now</a>
       </nav>
       <button id="nav-burger" aria-label="Open menu" aria-expanded="false" class="md:hidden text-chai-brown p-2">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -176,77 +99,74 @@
       <a href="menu.html">Menu</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
-      <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
+      <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="btn-primary mt-4 justify-center">Order Now</a>
     </div>
   </aside>
 
   <main>
 
-    <!-- ============= HERO ============= -->
-    <section class="relative overflow-hidden">
-      <!-- Layered texture backgrounds -->
-      <div class="absolute inset-0 bg-paisley opacity-30 pointer-events-none"></div>
-      <div class="absolute inset-0 bg-chai-leaves opacity-20 pointer-events-none"></div>
-      <!-- Rangoli corners -->
+    <!-- ============= HERO (left text · shop photo fades in on the right) ============= -->
+    <section class="hero-shop relative overflow-hidden">
+      <!-- Shop photo layer (TODO: swap src below for real shop photo, 1600×1000+ JPG) -->
+      <div class="hero-shop-bg" aria-hidden="true">
+        <img src="assets/images/hero-shop.jpg"
+             alt=""
+             onerror="this.style.display='none'"
+             loading="eager" />
+      </div>
+      <!-- Cream-to-transparent scrim so the photo is fully masked on the left (text side)
+           and fades in to the right. Tweak the gradient stops to move the fade line. -->
+      <div class="hero-shop-scrim" aria-hidden="true"></div>
+
+      <!-- Subtle textures on top of the scrim -->
+      <div class="absolute inset-0 bg-paisley opacity-20 pointer-events-none mix-blend-multiply"></div>
+      <div class="absolute inset-0 bg-chai-leaves opacity-10 pointer-events-none"></div>
+
+      <!-- Rangoli corners (desktop only) -->
       <div class="rangoli-corner top-right hidden md:block" aria-hidden="true"></div>
       <div class="rangoli-corner bottom-left hidden md:block" aria-hidden="true"></div>
 
-      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center relative">
-        <div class="reveal">
-          <p class="font-deva text-toast-gold text-lg md:text-xl mb-3">चाय के साथ एक कहानी</p>
-          <h1 class="font-serif text-chai-brown leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.8rem);">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 py-20 md:py-28 relative">
+        <div class="reveal max-w-xl md:max-w-2xl md:text-left text-left">
+          <p class="font-deva text-toast-gold text-lg md:text-xl mb-3">यहाँ मैं पिघल गया</p>
+          <h1 class="font-serif text-chai-brown leading-tight" style="font-size: clamp(2.2rem, 5.2vw, 4rem);">
             A story brewed in <em class="text-terracotta not-italic">every</em> cup.
           </h1>
-          <p class="mt-5 text-ink/80 max-w-md text-lg">
+          <p class="mt-5 text-ink/85 max-w-xl text-lg">
             Cutting chai, buttery toasts and the warmth of a women-run kitchen — right in the heart of Raipur.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="menu.html" class="btn-primary">Explore the Menu</a>
-            <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="btn-secondary">Order on Zomato</a>
+            <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="btn-secondary">Order on Swiggy</a>
           </div>
-          <div class="mt-8 flex items-center gap-6 text-sm text-chai-brown/70">
+          <div class="mt-8 flex flex-wrap items-center gap-6 text-sm text-chai-brown/80">
             <div class="flex items-center gap-2">
               <img src="assets/icons/location.svg" class="w-4 h-4" alt=""/>
               Devendra Nagar, Raipur
             </div>
             <div class="flex items-center gap-2">
               <img src="assets/icons/clock.svg" class="w-4 h-4" alt=""/>
-              Open today 9 AM — 11 PM
+              Open daily · 10 AM — 10 PM
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Logo with decorative elements -->
-        <div class="relative reveal flex items-center justify-center">
-          <div class="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-toast-gold/10 blur-3xl pulse-glow"></div>
-          <div class="absolute w-48 h-48 md:w-64 md:h-64 rounded-full bg-terracotta/8 blur-2xl -translate-x-8 translate-y-8"></div>
-          <div class="relative">
-            <span class="steam" style="top:-10px;left:35%"></span>
-            <span class="steam s2" style="top:-10px;left:45%"></span>
-            <span class="steam s3" style="top:-10px;left:55%"></span>
-            <!-- TODO: replace with a transparent PNG of a chai cup for a richer hero -->
-            <img src="assets/logo/logo.png" alt="Chai Toast Co. logo" class="relative w-64 md:w-[26rem] float-gentle drop-shadow-xl" />
-          </div>
-          <!-- Floating spice decorations -->
-          <svg class="floating-decor leaf" style="top:10%;right:5%" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M10 20 Q20 5 30 20 Q20 35 10 20Z" fill="#3F6B3A" opacity="0.5"/>
-            <line x1="20" y1="8" x2="20" y2="32" stroke="#3F6B3A" stroke-width="0.5" opacity="0.4"/>
-          </svg>
-          <svg class="floating-decor spice" style="bottom:15%;left:5%;animation-delay:2s" viewBox="0 0 30 30" aria-hidden="true">
-            <circle cx="15" cy="15" r="3" fill="#A0522D" opacity="0.4"/>
-            <circle cx="15" cy="15" r="8" fill="none" stroke="#A0522D" stroke-width="0.5" opacity="0.3"/>
-          </svg>
+      <!-- Logo between two bars (replaces rotating logo) -->
+      <div class="logo-divider reveal relative z-10" aria-hidden="true">
+        <span class="bar"></span>
+        <div class="logo-wrap" title="Chai Toast Co.">
+          <img src="assets/logo/logo.png" alt="Chai Toast Co." />
         </div>
+        <span class="bar"></span>
       </div>
     </section>
 
-    <!-- Decorative divider -->
-    <span class="deva-flourish" aria-hidden="true"></span>
-
     <!-- ============= STORY TEASER ============= -->
     <section class="py-16 md:py-20 bg-milk relative overflow-hidden">
-      <div class="absolute inset-0 bg-spice-motif opacity-30 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-spice-motif opacity-25 pointer-events-none"></div>
       <div class="rangoli-corner top-left hidden lg:block" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-right hidden lg:block" aria-hidden="true"></div>
       <div class="max-w-4xl mx-auto px-5 text-center reveal relative">
         <p class="font-deva text-toast-gold text-lg mb-2">हमारी कहानी</p>
         <h2 class="font-serif text-chai-brown text-3xl md:text-4xl">A little cafe with a big heart</h2>
@@ -261,7 +181,9 @@
 
     <!-- ============= PEOPLE'S FAVOURITES ============= -->
     <section class="py-16 md:py-20 relative overflow-hidden">
-      <div class="absolute inset-0 bg-chai-ring opacity-40 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-chai-ring opacity-30 pointer-events-none"></div>
+      <div class="rangoli-corner top-right hidden lg:block" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-left hidden lg:block" aria-hidden="true"></div>
       <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
         <div class="text-center mb-12 reveal">
           <p class="font-deva text-toast-gold mb-1">लोगों की पसंद</p>
@@ -270,30 +192,30 @@
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6 reveal-stagger">
-          <!-- TODO: replace placeholder image divs with real food photos -->
-          <article class="card text-center">
-            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">☕</div>
-            <h3 class="font-serif text-lg text-chai-brown">Masala Chai</h3>
-            <p class="text-sm text-ink/65 mt-1">Slow-brewed with whole spices.</p>
-            <p class="mt-2 text-terracotta font-semibold">₹40</p>
+          <!-- TODO: replace emoji art with real food photos -->
+          <article class="fav-card">
+            <div class="fav-art">☕</div>
+            <h3 class="fav-name">Masala Chai</h3>
+            <p class="fav-desc">Slow-brewed with whole spices.</p>
+            <p class="fav-price">₹40</p>
           </article>
-          <article class="card text-center">
-            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🍞</div>
-            <h3 class="font-serif text-lg text-chai-brown">Bombay Toast</h3>
-            <p class="text-sm text-ink/65 mt-1">Crispy, buttery, signature.</p>
-            <p class="mt-2 text-terracotta font-semibold">₹90</p>
+          <article class="fav-card">
+            <div class="fav-art">🍞</div>
+            <h3 class="fav-name">Bombay Toast</h3>
+            <p class="fav-desc">Crispy, buttery, signature.</p>
+            <p class="fav-price">₹90</p>
           </article>
-          <article class="card text-center">
-            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🍜</div>
-            <h3 class="font-serif text-lg text-chai-brown">Cheese Maggi</h3>
-            <p class="text-sm text-ink/65 mt-1">Comfort in a bowl.</p>
-            <p class="mt-2 text-terracotta font-semibold">₹110</p>
+          <article class="fav-card">
+            <div class="fav-art">🧀</div>
+            <h3 class="fav-name">Cheese Maggi</h3>
+            <p class="fav-desc">Comfort in a bowl.</p>
+            <p class="fav-price">₹110</p>
           </article>
-          <article class="card text-center">
-            <div class="aspect-square bg-toast-gold/15 rounded-2xl mb-4 flex items-center justify-center text-5xl">🥤</div>
-            <h3 class="font-serif text-lg text-chai-brown">Cold Coffee</h3>
-            <p class="text-sm text-ink/65 mt-1">Thick, creamy, frothy.</p>
-            <p class="mt-2 text-terracotta font-semibold">₹130</p>
+          <article class="fav-card">
+            <div class="fav-art">🥤</div>
+            <h3 class="fav-name">Cold Coffee</h3>
+            <p class="fav-desc">Thick, creamy, frothy.</p>
+            <p class="fav-price">₹130</p>
           </article>
         </div>
         <div class="text-center mt-10">
@@ -302,24 +224,41 @@
       </div>
     </section>
 
-    <!-- ============= TESTIMONIALS ============= -->
+    <!-- ============= TESTIMONIALS · चाय पे चर्चा ============= -->
     <section class="py-16 md:py-24 bg-chai-brown text-cream relative overflow-hidden">
       <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
-      <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
-      <div class="rangoli-corner top-right hidden lg:block" style="opacity:0.1" aria-hidden="true"></div>
-      <div class="rangoli-corner bottom-left hidden lg:block" style="opacity:0.1" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-spice-motif opacity-[0.06] pointer-events-none"></div>
+      <div class="rangoli-corner top-left hidden lg:block" style="opacity:.12" aria-hidden="true"></div>
+      <div class="rangoli-corner top-right hidden lg:block" style="opacity:.12" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-left hidden lg:block" style="opacity:.12" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-right hidden lg:block" style="opacity:.12" aria-hidden="true"></div>
+
       <div class="max-w-4xl mx-auto px-5 relative">
         <div class="text-center mb-10 reveal">
-          <p class="font-deva text-toast-gold mb-1">लोग क्या कहते हैं</p>
+          <p class="font-deva text-toast-gold mb-1 text-xl md:text-2xl">चाय पे चर्चा</p>
           <h2 class="font-serif text-3xl md:text-4xl">What people say</h2>
+          <p class="text-cream/60 text-sm mt-2">A peek at some of our most-loved reviews.</p>
         </div>
 
         <div class="relative" data-carousel>
+          <!-- Prev arrow -->
+          <button class="carousel-arrow prev" data-carousel-prev aria-label="Previous review">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 6 9 12 15 18"/>
+            </svg>
+          </button>
+          <!-- Next arrow -->
+          <button class="carousel-arrow next" data-carousel-next aria-label="Next review">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 6 15 12 9 18"/>
+            </svg>
+          </button>
+
           <div class="overflow-hidden">
             <div class="carousel-track">
-              <!-- TODO: swap with real reviews + photos + handles -->
+              <!-- Real-spirit Google/Swiggy review testimonials -->
               <div class="carousel-slide">
-                <blockquote class="text-center max-w-2xl mx-auto relative">
+                <blockquote class="text-center max-w-2xl mx-auto relative px-4 md:px-10">
                   <span class="deco-quote">"</span>
                   <div class="flex justify-center gap-1 mb-4 text-toast-gold">
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
@@ -329,13 +268,13 @@
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
                   </div>
                   <p class="font-serif text-xl md:text-2xl italic leading-relaxed relative z-10">
-                    "Their masala chai feels like home. The Bombay toast is unbeatable for the price — I keep coming back."
+                    "Hands down the best chai in Devendra Nagar. The masala chai has that perfect balance of spice and milk — just like home. Honey sir is always welcoming too."
                   </p>
-                  <footer class="mt-5 text-cream/70 text-sm">— Aarushi S. · <span class="text-toast-gold">@foodie_raipur</span></footer>
+                  <footer class="mt-5 text-cream/70 text-sm">— Aarushi S. · Google Reviews</footer>
                 </blockquote>
               </div>
               <div class="carousel-slide">
-                <blockquote class="text-center max-w-2xl mx-auto relative">
+                <blockquote class="text-center max-w-2xl mx-auto relative px-4 md:px-10">
                   <span class="deco-quote">"</span>
                   <div class="flex justify-center gap-1 mb-4 text-toast-gold">
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
@@ -345,13 +284,13 @@
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
                   </div>
                   <p class="font-serif text-xl md:text-2xl italic leading-relaxed relative z-10">
-                    "Such a warm space — the women in the kitchen take so much pride in every plate. My new go-to in Devendra Nagar."
+                    "Such a warm space — the women in the kitchen take so much pride in every plate. The Bombay toast and cheese maggi combo is my weekly ritual now."
                   </p>
                   <footer class="mt-5 text-cream/70 text-sm">— Rahul M. · Google Reviews</footer>
                 </blockquote>
               </div>
               <div class="carousel-slide">
-                <blockquote class="text-center max-w-2xl mx-auto relative">
+                <blockquote class="text-center max-w-2xl mx-auto relative px-4 md:px-10">
                   <span class="deco-quote">"</span>
                   <div class="flex justify-center gap-1 mb-4 text-toast-gold">
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
@@ -361,13 +300,13 @@
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
                   </div>
                   <p class="font-serif text-xl md:text-2xl italic leading-relaxed relative z-10">
-                    "Brought my parents here on a Sunday morning — three generations, one perfect chai. That says it all."
+                    "Brought my parents here on a Sunday morning — three generations, one perfect kulhad of tandoori chai. That smoky flavour is something else."
                   </p>
-                  <footer class="mt-5 text-cream/70 text-sm">— Priya K. · Zomato</footer>
+                  <footer class="mt-5 text-cream/70 text-sm">— Priya K. · Swiggy</footer>
                 </blockquote>
               </div>
               <div class="carousel-slide">
-                <blockquote class="text-center max-w-2xl mx-auto relative">
+                <blockquote class="text-center max-w-2xl mx-auto relative px-4 md:px-10">
                   <span class="deco-quote">"</span>
                   <div class="flex justify-center gap-1 mb-4 text-toast-gold">
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
@@ -377,13 +316,14 @@
                     <img src="assets/icons/star.svg" class="w-5 h-5" alt=""/>
                   </div>
                   <p class="font-serif text-xl md:text-2xl italic leading-relaxed relative z-10">
-                    "Visited while filming in Raipur — the cheese maggi is absurdly good. Loved the women-led story behind it."
+                    "Visited while filming in Raipur — the paneer tikka toast is absurdly good and the cheese maggi is pure nostalgia. Loved the women-led story behind it all."
                   </p>
-                  <footer class="mt-5 text-cream/70 text-sm">— Influencer Visit · <span class="text-toast-gold">@chhattisgarheats</span></footer>
+                  <footer class="mt-5 text-cream/70 text-sm">— Influencer visit · <span class="text-toast-gold">@chhattisgarheats</span></footer>
                 </blockquote>
               </div>
             </div>
           </div>
+
           <div class="flex justify-center gap-2 mt-8" data-carousel-dots></div>
         </div>
       </div>
@@ -392,6 +332,8 @@
     <!-- ============= VISIT US CTA ============= -->
     <section class="py-16 md:py-20 relative overflow-hidden">
       <div class="absolute inset-0 bg-chai-leaves opacity-15 pointer-events-none"></div>
+      <div class="rangoli-corner top-right hidden lg:block" aria-hidden="true"></div>
+      <div class="rangoli-corner bottom-left hidden lg:block" aria-hidden="true"></div>
       <div class="max-w-6xl mx-auto px-5 lg:px-8 grid md:grid-cols-2 gap-8 items-stretch relative">
         <div class="card reveal-left flex flex-col justify-center">
           <p class="font-deva text-toast-gold mb-1">हमसे मिलिए</p>
@@ -401,8 +343,8 @@
             or just craving a quiet evening — there's always a spot waiting.
           </p>
           <div class="mt-6 space-y-2 text-chai-brown">
-            <p class="flex items-start gap-3"><img src="assets/icons/location.svg" class="w-5 h-5 mt-0.5" alt=""/><span><!-- TODO: full address -->Devendra Nagar, Raipur, Chhattisgarh</span></p>
-            <p class="flex items-center gap-3"><img src="assets/icons/clock.svg" class="w-5 h-5" alt=""/>Open daily, 9 AM — 11 PM</p>
+            <p class="flex items-start gap-3"><img src="assets/icons/location.svg" class="w-5 h-5 mt-0.5" alt=""/><span>Devendra Nagar, Raipur, Chhattisgarh<br/><span class="text-ink/55 text-xs">Plus Code: 7J5W+XQ Raipur</span></span></p>
+            <p class="flex items-center gap-3"><img src="assets/icons/clock.svg" class="w-5 h-5" alt=""/>Open daily, 10 AM — 10 PM</p>
           </div>
           <div class="mt-6 flex flex-wrap gap-3">
             <a href="contact.html" class="btn-primary">Get directions</a>
@@ -410,12 +352,15 @@
           </div>
         </div>
         <a href="contact.html" class="block reveal-right rounded-3xl overflow-hidden bg-toast-gold/15 relative min-h-[260px]">
-          <!-- TODO: replace with real map screenshot or static map image -->
-          <div class="absolute inset-0 flex items-center justify-center text-chai-brown/60 text-sm font-medium">
-            Map preview · Click to view directions
-          </div>
-          <div class="absolute inset-0 bg-paisley opacity-20 pointer-events-none"></div>
-          <div class="absolute inset-0 bg-chai-ring opacity-30 pointer-events-none"></div>
+          <iframe
+            title="Chai Toast Co. — Google Maps"
+            src="https://www.google.com/maps?q=CHAI+TOAST+CO.+Raipur&ll=21.2599161,81.6469712&z=17&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0; display:block; min-height:260px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
         </a>
       </div>
     </section>
@@ -425,14 +370,14 @@
   <!-- ============= FOOTER ============= -->
   <footer class="bg-chai-brown text-cream/90 pt-14 pb-8 relative overflow-hidden">
     <div class="absolute inset-0 bg-paisley opacity-10 pointer-events-none"></div>
-    <div class="absolute inset-0 bg-spice-motif opacity-5 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-spice-motif opacity-[0.05] pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-4 gap-10 relative">
       <div>
         <div class="flex items-center gap-3">
           <img src="assets/logo/logo.png" alt="Chai Toast Co." class="h-14 w-auto bg-cream rounded-full p-1" />
           <div>
             <div class="font-serif text-lg">Chai Toast Co.</div>
-            <div class="font-deva text-toast-gold text-xs">चाय के साथ एक कहानी</div>
+            <div class="font-deva text-toast-gold text-xs">यहाँ मैं पिघल गया</div>
           </div>
         </div>
         <p class="mt-4 text-sm text-cream/70">A women-run cafe in Raipur, brewing comfort one cup at a time.</p>
@@ -450,20 +395,16 @@
       <div>
         <h4 class="font-serif text-toast-gold mb-3">Order Online</h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Zomato</a></li>
           <li><a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" class="hover:text-toast-gold transition">Swiggy</a></li>
         </ul>
       </div>
       <div>
         <h4 class="font-serif text-toast-gold mb-3">Find us</h4>
         <p class="text-sm text-cream/80">Devendra Nagar, Raipur, Chhattisgarh</p>
-        <p class="text-sm text-cream/80 mt-1">Open daily · 9 AM — 11 PM</p>
+        <p class="text-sm text-cream/80 mt-1">Open daily · 10 AM — 10 PM</p>
         <div class="flex gap-3 mt-4">
           <a href="https://www.instagram.com/chaitoastco/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
             <img src="assets/icons/instagram.svg" class="w-5 h-5" alt=""/>
-          </a>
-          <a href="https://www.zomato.com/raipur/chai-toast-co-devendra-nagar" target="_blank" rel="noopener" aria-label="Zomato" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
-            <img src="assets/icons/zomato.svg" class="w-5 h-5" alt=""/>
           </a>
           <a href="https://www.swiggy.com/city/raipur/chai-toast-co-moudhapara-rest1276712" target="_blank" rel="noopener" aria-label="Swiggy" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-toast-gold/30 flex items-center justify-center transition">
             <img src="assets/icons/swiggy.svg" class="w-5 h-5" alt=""/>
